@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>College Compass | River Hill FBLA</title><meta name="description" content="College access resources for Maryland students."><style>
+:root {
+  --navy: #15365f;
+  --blue: #245795;
+  --gold: #f4c542;
+  --ink: #192c43;
+  --muted: #516174;
+  --line: #d9e1ea;
+  --paper: #f5f7fb;
+  --white: #fff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; color: var(--ink); background: var(--white); font: 16px/1.65 Arial, Helvetica, sans-serif; }
+a { color: var(--blue); }
+button, input { font: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #bb8300; outline-offset: 4px; }
+header { background: var(--navy); color: white; border-bottom: 4px solid var(--gold); position: sticky; top: 0; z-index: 5; }
+.nav { max-width: 1080px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 16px 24px; }
+.brand { display: flex; flex-direction: column; font-size: 22px; font-weight: 750; line-height: 1.15; text-decoration: none; color: white; white-space: nowrap; }
+.brand small { color: #e1eaf6; font-size: 11px; font-weight: normal; letter-spacing: .55px; margin-top: 5px; }
+.navlinks { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+.navlinks a { color: #fff; font-size: 14px; text-decoration: none; font-weight: 600; }
+.navlinks a:hover { color: var(--gold); }
+.wrap { max-width: 1080px; margin: auto; padding: 60px 24px; }
+.hero { background: #eaf0f8; border-bottom: 1px solid var(--line); }
+.hero .wrap { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 70px; padding-top: 66px; padding-bottom: 66px; }
+.eyebrow { color: var(--blue); font-weight: 700; font-size: 14px; margin: 0 0 14px; }
+h1 { font-size: clamp(39px, 5.3vw, 64px); line-height: 1.08; letter-spacing: -2px; margin: 0 0 18px; color: var(--navy); }
+.hero p { font-size: 18px; color: var(--muted); max-width: 560px; margin: 0 0 25px; }
+.btn { display: inline-block; border: 0; border-radius: 5px; background: var(--navy); color: white; padding: 11px 19px; font-weight: bold; text-decoration: none; cursor: pointer; }
+.hero .btn { background: var(--gold); color: #182b43; }
+.btn:hover { background: var(--blue); color: white; }
+.hero .btn:hover { background: #e4b42d; color: #182b43; }
+.quick { border-left: 4px solid var(--gold); padding: 4px 0 4px 24px; }
+.quick h2 { font-size: 22px; margin: 0 0 10px; letter-spacing: 0; }
+.quick a { display: flex; align-items: center; justify-content: space-between; color: var(--navy); font-weight: 600; text-decoration: none; border-bottom: 1px solid #cdd8e6; padding: 11px 0; }
+.quick a:last-child { border: 0; }
+.quick a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.stats { max-width: 1080px; margin: auto; display: grid; grid-template-columns: repeat(3, 1fr); padding: 22px 24px; border-bottom: 1px solid var(--line); gap: 10px; }
+.stats div { padding: 0 16px; border-left: 3px solid var(--gold); }
+.stats strong { font-size: 29px; color: var(--navy); line-height: 1.2; display: block; }
+.stats span { font-size: 13px; color: var(--muted); }
+h2 { color: var(--navy); font-size: clamp(26px, 3vw, 34px); letter-spacing: -.55px; line-height: 1.2; margin: 0 0 12px; }
+h3 { color: var(--navy); font-size: 18px; line-height: 1.35; margin: 0 0 8px; }
+.sub { color: var(--muted); max-width: 720px; margin: 0 0 25px; }
+.controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 24px 0 20px; }
+#search { min-width: 0; flex: 1 1 260px; padding: 11px 13px; border: 1px solid #aebdce; border-radius: 5px; color: var(--ink); background: white; }
+.filter { cursor: pointer; color: var(--navy); font-size: 14px; padding: 9px 13px; background: white; border: 1px solid #b9c8d9; border-radius: 5px; }
+.filter:hover { background: #eaf0f8; }
+.filter.active { background: var(--navy); color: white; border-color: var(--navy); }
+.cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.card { display: flex; flex-direction: column; padding: 21px; border: 1px solid var(--line); border-radius: 6px; background: white; }
+.tag { color: var(--blue); font-size: 12px; font-weight: 700; margin-bottom: 7px; }
+.card p { color: var(--muted); font-size: 15px; margin: 0 0 15px; }
+.card a { margin-top: auto; color: var(--blue); font-weight: 700; font-size: 14px; text-underline-offset: 3px; }
+.white { background: var(--paper); border-block: 1px solid var(--line); }
+.timeline { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px 24px; margin: 24px 0; }
+.phase { border-left: 3px solid var(--gold); padding: 5px 0 5px 15px; }
+.phase b { color: var(--muted); font-size: 13px; font-weight: 600; }
+.phase h3 { margin-top: 4px; }
+.phase p { margin: 0; color: var(--muted); font-size: 14px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+.check { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.check input { width: 20px; height: 20px; flex: none; accent-color: var(--blue); cursor: pointer; }
+.check label { cursor: pointer; }
+.check:has(input:checked) label { text-decoration: line-through; color: var(--muted); }
+.notice { padding: 12px 15px; background: #fff6d4; border-left: 3px solid var(--gold); color: var(--ink); font-size: 14px; }
+.foot { background: var(--navy); color: #e1eaf6; border-top: 4px solid var(--gold); padding: 28px 24px; text-align: center; font-size: 14px; }
+.foot strong { color: white; }
+.empty { color: var(--muted); grid-column: 1/-1; }
+@media (max-width: 800px) {
+  .nav { flex-wrap: wrap; gap: 14px; }
+  .navlinks { gap: 12px 20px; }
+  html { scroll-padding-top: 130px; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 30px; padding-top: 42px; padding-bottom: 42px; }
+  .cards, .timeline { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .two { gap: 24px; }
+}
+@media (max-width: 520px) {
+  .nav, .wrap { padding-inline: 18px; }
+  .wrap { padding-block: 40px; }
+  .navlinks { gap: 8px 14px; }
+  .navlinks a { font-size: 13px; }
+  .cards, .timeline, .two { grid-template-columns: 1fr; }
+  .card { padding: 18px; }
+  .stats { padding: 18px; gap: 7px; }
+  .stats div { padding: 0 6px; }
+  .stats strong { font-size: 24px; }
+  .stats span { font-size: 11px; line-height: 1.35; display: block; margin-top: 4px; }
+  h1 { letter-spacing: -1.2px; }
+  .filter { padding: 8px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style></head>
+<body><header><nav class="nav"><a class="brand" href="#home">College Compass<small>River Hill FBLA</small></a><div class="navlinks"><a href="#resources">Resources</a><a href="#programs">Mentorship</a><a href="#plan">Checklist</a><a href="#project">Our project</a></div></nav></header>
+<main id="home"><section class="hero"><div class="wrap"><div><div class="eyebrow">River Hill FBLA Community Service Project</div><h1>College resources for everyone.</h1><p>Explore scholarships, college application guides, free test prep and mentoring programs in Maryland.</p><a class="btn" href="#resources">Explore free resources</a></div><aside class="quick"><h2>Find what you need</h2><a href="#resources">Scholarships &amp; application help <span aria-hidden="true">→</span></a><a href="#programs">Local mentoring programs <span aria-hidden="true">→</span></a><a href="#plan">College planning checklist <span aria-hidden="true">→</span></a></aside></div></section>
+<div class="stats"><div><strong>10</strong><span>Scholarship opportunities identified</span></div><div><strong>7</strong><span>Schools researched for outreach</span></div><div><strong>6</strong><span>University programs researched</span></div></div>
+<section id="resources" class="wrap"><h2>College resources</h2><p class="sub">Search or filter our list of free college planning resources.</p><div class="controls"><input id="search" type="search" placeholder="Search scholarships, essays, applications…" aria-label="Search resources"><button class="filter active" data-filter="All" aria-pressed="true">All</button><button class="filter" data-filter="Scholarships" aria-pressed="false">Scholarships</button><button class="filter" data-filter="Applications" aria-pressed="false">Applications</button><button class="filter" data-filter="Test prep" aria-pressed="false">Test prep</button></div><div id="results" class="cards" aria-live="polite"></div></section>
+
+<section id="programs" class="white"><div class="wrap"><h2>Maryland mentorship programs</h2><p class="sub">Contact each university to confirm eligibility and how to apply.</p><div class="cards" id="programCards"></div></div></section>
+
+<section class="wrap two" id="plan"><div><h2>College planning checklist</h2><p class="sub">Track your progress. Your selections are saved in this browser when storage is available.</p><div class="notice" id="progress" aria-live="polite">0 of 6 steps completed</div><p><a class="btn" href="#resources">Find helpful resources</a></p></div><div id="checks"></div></section>
+
+<section id="project" class="white"><div class="wrap"><h2>About our project</h2><p class="sub">River Hill FBLA is working to make college planning more accessible through free resources, mentoring and secondhand educational materials.</p><div class="timeline"><div class="phase"><b>November 8–15</b><h3>Research</h3><p>Finish research and planning.</p></div><div class="phase"><b>November–early December</b><h3>Partnerships</h3><p>Establish school and community relationships.</p></div><div class="phase"><b>December</b><h3>Compile</h3><p>Organize college resources.</p></div><div class="phase"><b>January</b><h3>Launch</h3><p>Start distributing resources.</p></div><div class="phase"><b>January–February</b><h3>Expand</h3><p>Measure outreach and impact.</p></div><div class="phase"><b>February</b><h3>Reflect</h3><p>Finalize results and presentation.</p></div></div><p class="notice">Project milestones and research figures are from the November 9, 2026 progress presentation; they do not represent completed partnerships or final impact.</p><h2 style="margin-top:45px">Get involved</h2><div class="cards"><article class="card"><h3>Students</h3><p>Use the resource library and share it with classmates who may benefit.</p><a href="#resources">Explore resources</a></article><article class="card"><h3>Volunteers</h3><p>Offer tutoring, application guidance, or gently used prep books through your school's FBLA chapter.</p></article><article class="card"><h3>Schools & partners</h3><p>Connect with your school's FBLA adviser to explore collaboration and resource distribution.</p></article></div></div></section>
+</main>
+<footer class="foot"><strong>College Compass</strong> · FBLA Community Service Project<br>River Hill High School</footer>
+<script>
+const resources=[['Scholarships.com','Scholarships','Search scholarship opportunities and explore financial aid resources.','https://www.scholarships.com/'],['BigFuture','Scholarships','Explore colleges, careers, scholarship searches and college planning tools.','https://bigfuture.collegeboard.org/'],['CareerOneStop Scholarship Finder','Scholarships','Find scholarships and other education funding opportunities.','https://www.careeronestop.org/'],['College Essay Guy','Applications','Free guides for college essays and admissions planning.','https://www.collegeessayguy.com/'],['Common App','Applications','Explore college application guides and planning resources.','https://www.commonapp.org/'],['Khan Academy','Test prep','Build core math and reading skills and prepare for the SAT.','https://www.khanacademy.org/']];
+const programs=[['Towson University','College Readiness Outreach Program','College mentoring and readiness workshops.','https://www.towson.edu/'],['University of Maryland, College Park','Educational Talent Search','College applications, test preparation, scholarships and financial aid guidance.','https://www.umd.edu/'],['UMBC','Educational Talent Search','College and career advising, campus visits and test preparation support.','https://umbc.edu/'],['Morgan State University','Upward Bound','Academic preparation, tutoring and college planning.','https://www.morgan.edu/'],['University of Baltimore','College Readiness Academies','Build college-level math, reading and writing skills.','https://www.ubalt.edu/'],['University of Maryland, College Park','Upward Bound','Academic enrichment and college preparation for eligible students.','https://www.umd.edu/']];
+const card=(name,tag,desc,url)=>'<article class="card"><div class="tag">'+tag+'</div><h3>'+name+'</h3><p>'+desc+'</p><a href="'+url+'" target="_blank" rel="noopener noreferrer">Visit official website</a></article>';
+let filter='All';function render(){const q=document.querySelector('#search').value.trim().toLowerCase();const list=resources.filter(r=>(filter==='All'||r[1]===filter)&&r.slice(0,3).join(' ').toLowerCase().includes(q));document.querySelector('#results').innerHTML=list.length?list.map(r=>card(...r)).join(''):'<p class="empty">No matching resources. Try another search or category.</p>'}
+document.querySelector('#search').addEventListener('input',render);document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)});render()}));render();document.querySelector('#programCards').innerHTML=programs.map(r=>card(...r)).join('');
+const steps=['Explore colleges and career interests','Find scholarships and financial aid','Create a test preparation plan','Make a list of application deadlines','Draft your college essay','Talk with a counselor or mentor'];let saved=[];try{saved=JSON.parse(localStorage.getItem('compass-checklist')||'[]')}catch{};document.querySelector('#checks').innerHTML=steps.map((s,i)=>'<div class="check"><input type="checkbox" id="step'+i+'" '+(saved.includes(i)?'checked':'')+'><label for="step'+i+'">'+s+'</label></div>').join('');function update(){const selected=[...document.querySelectorAll('#checks input')].flatMap((x,i)=>x.checked?[i]:[]);document.querySelector('#progress').textContent=selected.length+' of 6 steps completed';try{localStorage.setItem('compass-checklist',JSON.stringify(selected))}catch{}}document.querySelector('#checks').addEventListener('change',update);update();
+</script></body></html>
